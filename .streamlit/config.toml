@@ -1,0 +1,8 @@
+[theme]
+base = "dark"
+primaryColor = "#0F2D69"
+backgroundColor = "#0F2D69"
+secondaryBackgroundColor = "#000000"
+textColor = "#FFFFFF"
+font = "HSE slab"
+baseRadius = "medium"

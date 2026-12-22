@@ -23,10 +23,25 @@ div[data-testid="stTextInput"] input {font-variant-numeric: tabular-nums;}
 .summary .note {margin-top:12px; padding-top:12px; border-top:1px solid #ffffff3b; line-height:1.45;}
 .summary .note strong {color:#93f3d9;}
 .summary .note strong.no {color:#ffda8b;}
+@media (prefers-color-scheme: light) {
+    .brand b span {color:#2357d8;}
+    .brand small {color:#526480;}
+    .summary {background:#153575;}
+    .summary small {color:#d5e3ff;}
+}
+@media (prefers-color-scheme: dark) {
+    .brand b span {color:#70a0ff;}
+    .brand small {color:#b8c5d9;}
+    .summary {background:#0f2d69;}
+    .summary small {color:#d5e3ff;}
+}
 @media (max-width:620px) {
     .stMainBlockContainer {padding: 1.5rem .85rem;}
     .summary .stats {grid-template-columns: 1fr 1fr;}
     .summary .stats div:first-child {grid-column:1/-1;}
     .summary .stats div+div {border: none; padding:0;}
     .summary b {font-size:26px;}
+}
+[data-testid="stElementToolbar"] {
+    display: none !important;
 }

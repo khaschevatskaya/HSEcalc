@@ -185,14 +185,22 @@ def edit_rules(draft: RulesDraft) -> None:
         hide_index=True,
         num_rows="dynamic",
         key=f"rules_{state.rev}",
-        column_config={
-            "name": config.TextColumn("Работа", width="medium"),
-            "weight": config.TextColumn("Вес, %"),
-            "max_score": config.TextColumn("Максимум"),
+       column_config={
+    "name": config.TextColumn(
+        "Вид работы", width="medium", required=True, max_chars=60,
+        help="Например: контрольная, домашние задания, экзамен.",
+    ),
+             "weight": config.TextColumn(
+        "Вес, %", width="medium",
+        help="Число или дробь: 15, 12.5 или 100/3.",
+    ),
+            "max_score": config.TextColumn("Максимальный балл", width="medium"),
             "blocking": config.SelectboxColumn(
-                "Блокировка", options=["Нет", "Да", "Уточнить"], default="Нет"
-            ),
-            "minimum": config.TextColumn("Порог", help="Только для блокирующих работ."),
+        "Блокирующий ли?", width="medium", options=["Нет", "Да"], default="Нет",
+        help="Да, если без этой работы нельзя получить зачёт или допуск.",
+    ),
+            "minimum": config.TextColumn(
+        "Порог", width="small", help="Только для блокирующих работ."),
         },
     )
     try:
