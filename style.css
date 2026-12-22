@@ -1,18 +1,40 @@
 @font-face {
-    font-family: 'HSE Slab';
+    font-family: 'HSESlab-Regular';
     src: url('app/static/HSESlab-Regular.otf') format('opentype');
     font-weight: 400;
     font-display: swap;
 }
 @font-face {
-    font-family: 'HSE Slab';
+    font-family: 'HSESlab-Regular';
     src: url('app/static/HSESlab-Regular.otf') format('opentype');
     font-weight: 700;
     font-display: swap;
 }
 
-html, body, .stApp, [class*="st-"], button, input, textarea, select {
-    font-family: 'HSE Slab', sans-serif !important;
+html, body, .stApp, button, input, textarea, select {
+    font-family: 'HSESlab-Regular', sans-serif;
+}
+
+[data-baseweb="select"] > div,
+[data-baseweb="textarea"],
+[data-baseweb="base-input"] {
+    background: #111F45 !important;
+    color: #EEF3FF !important;
+}
+
+[data-testid="stBaseButton-segmented_controlActive"] {
+    background: #2357D8 !important;
+    border-color: #2357D8 !important;
+}
+[data-testid="stBaseButton-segmented_controlActive"],
+[data-testid="stBaseButton-segmented_controlActive"] * {
+    color: #FFFFFF !important;
+}
+
+[data-testid="stIconMaterial"],
+[class*="material-symbols"],
+[class*="material-icons"] {
+    font-family: "Material Symbols Rounded" !important;
 }
 
 :root {
