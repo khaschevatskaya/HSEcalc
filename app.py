@@ -184,23 +184,20 @@ def edit_rules(draft: RulesDraft) -> None:
         table_rows(draft),
         hide_index=True,
         num_rows="dynamic",
+        width="stretch",
+        height=min(600, 35 * (len(table_rows(draft)) + 3)),
         key=f"rules_{state.rev}",
-       column_config={
-    "name": config.TextColumn(
-        "Вид работы", width="medium", required=True, max_chars=60,
-        help="Например: контрольная, домашние задания, экзамен.",
-    ),
-             "weight": config.TextColumn(
-        "Вес, %", width="medium",
-        help="Число или дробь: 15, 12.5 или 100/3.",
-    ),
-            "max_score": config.TextColumn("Максимальный балл", width="medium"),
-            "blocking": config.SelectboxColumn(
-        "Блокирующий ли?", width="medium", options=["Нет", "Да"], default="Нет",
-        help="Да, если без этой работы нельзя получить зачёт или допуск.",
-    ),
-            "minimum": config.TextColumn(
-        "Порог", width="small", help="Только для блокирующих работ."),
+        column_config={
+           "name": config.TextColumn("Работа", width="medium"),
+           "weight": config.TextColumn("Вес, %", width="small"),
+           "max_score": config.TextColumn("Макс.", width="small"),
+           "blocking": config.SelectboxColumn(
+               "Блок.", width="small", options=["Нет", "Да", "Уточнить"], default="Нет",
+               help="Да, если без этой работы нельзя получить зачёт.",
+           ),
+           "minimum": config.TextColumn(
+               "Порог", width="small", help="Только для блокирующих работ."
+           ),
         },
     )
     try:
