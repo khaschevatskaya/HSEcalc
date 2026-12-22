@@ -1,3 +1,10 @@
+/* ============================================================
+   HSE Score — единая тёмно-синяя тема
+   Цвета: #0F2D69 фон, #153575 карточки, #2357D8 акцент,
+          #70A0FF светлый акцент, #FFFFFF текст
+   ============================================================ */
+
+/* ---------- 1. Шрифт ---------- */
 @font-face {
     font-family: 'HSESlab-Regular';
     src: url('app/static/HSESlab-Regular.otf') format('opentype');
@@ -11,40 +18,11 @@
     font-display: swap;
 }
 
+/* Свой шрифт для всего, кроме значков */
 body *:not([data-testid="stIconMaterial"]):not([class*="material-symbols"]):not([class*="material-icons"]) {
     font-family: 'HSESlab-Regular', sans-serif !important;
 }
-
-[data-baseweb="select"] > div,
-[data-baseweb="base-input"],
-[data-baseweb="textarea"],
-[data-baseweb="input"] {
-    background: #FFFFFF !important;
-    color: #0F2D69 !important;
-}
-[data-baseweb="select"] *,
-[data-baseweb="base-input"] input,
-[data-baseweb="textarea"] textarea,
-[data-baseweb="input"] input {
-    color: #0F2D69 !important;
-    -webkit-text-fill-color: #0F2D69 !important;
-}
-
-[data-testid="stBaseButton-segmented_controlActive"],
-[data-testid="stSegmentedControl"] button[aria-checked="true"],
-[data-testid="stSegmentedControl"] button[aria-pressed="true"],
-button[kind="segmented_controlActive"] {
-    background: #FFFFFF !important;
-    border-color: #FFFFFF !important;
-    color: #0F2D69 !important;
-}
-[data-testid="stBaseButton-segmented_controlActive"] *,
-[data-testid="stSegmentedControl"] button[aria-checked="true"] *,
-[data-testid="stSegmentedControl"] button[aria-pressed="true"] *,
-button[kind="segmented_controlActive"] * {
-    color: #0F2D69 !important;
-}
-
+/* Значки (стрелки и т. п.) остаются своим шрифтом */
 [data-testid="stIconMaterial"],
 [class*="material-symbols"],
 [class*="material-icons"] {
@@ -78,26 +56,126 @@ button[kind="segmented_controlActive"] * {
         --error: #FF9A93;
     }
 }
-.brand .symbol {background: var(--accent);}
-.brand b span {color: var(--accent-text);}
-.brand small {color: var(--text-2);}
-.summary {background: var(--summary-bg); border: 1px solid var(--card-border);}
 
+/* ---------- 2. Макет страницы ---------- */
 .stMainBlockContainer {max-width: 965px; padding: 2rem 1.4rem 4rem;}
 [data-testid="stHeader"] {background: transparent; height: 1.6rem;}
-[data-testid="stVerticalBlockBorderWrapper"], [data-testid="stLayoutWrapper"]:has(> div > [data-testid="stVerticalBlock"][style*="border:"]) {border-radius: 16px;}
-[data-testid="stVerticalBlock"][style*="border:"] { background: white; }
+[data-testid="stVerticalBlockBorderWrapper"],
+[data-testid="stLayoutWrapper"]:has(> div > [data-testid="stVerticalBlock"][style*="border:"]) {border-radius: 16px;}
 div[data-testid="stTextInput"] input {font-variant-numeric: tabular-nums;}
 [data-testid="stHeading"] h3 {font-size: 1.2rem; padding: .12rem 0;}
-[data-testid="stButton"] button, [data-testid="stFormSubmitButton"] button {font-weight: 600;}
-.brand {display:flex; align-items:center; gap:14px; padding: .3rem 0 .7rem;}
-@media (max-width:620px) {
+[data-testid="stButton"] button,
+[data-testid="stFormSubmitButton"] button {font-weight: 600;}
+
+/* Панель над таблицей (поиск, скачивание, полный экран) */
+[data-testid="stElementToolbar"] {display: none !important;}
+
+/* ---------- 3. Логотип и заголовок ---------- */
+.brand {display: flex; align-items: center; gap: 14px; padding: .3rem 0 .7rem;}
+.brand .symbol {
+    display: flex; align-items: end; justify-content: center; gap: 4px;
+    background: #2357d8; width: 50px; height: 50px; border-radius: 14px; padding-bottom: 12px;
+    flex: 0 0 50px;
+}
+.symbol i {display: block; width: 6px; background: white; border-radius: 2px;}
+.symbol i:nth-child(1) {height: 11px; opacity: .65;}
+.symbol i:nth-child(2) {height: 19px; opacity: .85;}
+.symbol i:nth-child(3) {height: 27px;}
+.brand b {display: block; font-size: 29px; letter-spacing: -1px; line-height: 1.15; color: #ffffff;}
+.brand b span {color: #70a0ff;}
+.brand small {display: block; font-size: 14px; color: #b8c5d9; margin-top: 4px;}
+
+/* ---------- 4. Блок с итогом ---------- */
+.summary {background: #0f2d69; color: white; border: 1px solid #3a5a9c; border-radius: 16px; padding: 20px 24px;}
+.summary .stats {display: grid; grid-template-columns: 1.5fr 1fr 1.2fr; gap: 16px;}
+.summary .stats div + div {border-left: 1px solid #ffffff3b; padding-left: 22px;}
+.summary small {display: block; color: #d5e3ff; font-size: 14px; line-height: 1.35;}
+.summary b {font-weight: 650; font-size: 34px; line-height: 1.4; letter-spacing: -.8px; overflow-wrap: anywhere;}
+.summary .note {margin-top: 12px; padding-top: 12px; border-top: 1px solid #ffffff3b; line-height: 1.45;}
+.summary .note strong {color: #93f3d9;}
+.summary .note strong.no {color: #ffda8b;}
+
+/* ---------- 5. Поля ввода: белый фон, синий текст ---------- */
+[data-testid="stTextInputRootElement"],
+[data-testid="stNumberInputContainer"],
+[data-testid="stTextAreaRootElement"],
+[data-testid="stSelectbox"] div:has(> div > div > input[role="combobox"]) {
+    background: #ffffff !important;
+    border-color: #74829f !important;
+}
+[data-testid="stTextInputField"],
+[data-testid="stNumberInputField"],
+[data-testid="stTextAreaRootElement"] textarea,
+[data-testid="stSelectbox"] input,
+[data-testid="stSelectbox"] [role="combobox"],
+[data-testid="stSelectbox"] [class*="singleValue"],
+[data-testid="stSelectbox"] [class*="placeholder"] {
+    background: transparent !important;
+    color: #0f2d69 !important;
+    -webkit-text-fill-color: #0f2d69 !important;
+}
+[data-testid="stTextInputField"]::placeholder,
+[data-testid="stTextAreaRootElement"] textarea::placeholder {
+    color: #526480 !important;
+    -webkit-text-fill-color: #526480 !important;
+}
+/* Выпадающий список вариантов */
+[data-testid="stSelectboxVirtualDropdown"],
+[data-testid="stSelectboxVirtualDropdown"] * {
+    background: #ffffff !important;
+    color: #0f2d69 !important;
+}
+[data-testid="stSelectboxVirtualDropdown"] [role="option"]:hover,
+[data-testid="stSelectboxVirtualDropdown"] [aria-selected="true"] {
+    background: #e4ecff !important;
+}
+
+/* ---------- 6. Переключатель «Демо / Текст с ИИ / Вручную» ---------- */
+/* неактивная кнопка: прозрачная, белая рамка и текст */
+button[kind="segmented_control"]:not(:disabled) {
+    background: transparent !important;
+    border-color: rgba(255, 255, 255, .55) !important;
+    color: #ffffff !important;
+}
+button[kind="segmented_control"]:not(:disabled) * {color: #ffffff !important;}
+button[kind="segmented_control"]:not(:disabled):hover {background: rgba(255, 255, 255, .14) !important;}
+
+/* активная кнопка: белая, синий текст */
+button[kind="segmented_controlActive"]:not(:disabled),
+button[kind="segmented_controlActive"]:not(:disabled):hover,
+[data-testid="stBaseButton-segmented_controlActive"] {
+    background: #ffffff !important;
+    border-color: #ffffff !important;
+    color: #0f2d69 !important;
+}
+button[kind="segmented_controlActive"]:not(:disabled) *,
+[data-testid="stBaseButton-segmented_controlActive"] * {
+    color: #0f2d69 !important;
+}
+
+/* ---------- 7. Главная кнопка «Подтвердить правила» ---------- */
+/* всегда тёмно-синяя с белой обводкой; при наведении — белая */
+button[kind="primary"]:not(:disabled),
+[data-testid="stBaseButton-primary"] {
+    background: #0f2d69 !important;
+    border: 2px solid #ffffff !important;
+    color: #ffffff !important;
+}
+button[kind="primary"]:not(:disabled) *,
+[data-testid="stBaseButton-primary"] * {color: #ffffff !important;}
+button[kind="primary"]:not(:disabled):hover,
+[data-testid="stBaseButton-primary"]:hover {
+    background: #ffffff !important;
+    border-color: #ffffff !important;
+}
+button[kind="primary"]:not(:disabled):hover *,
+[data-testid="stBaseButton-primary"]:hover * {color: #0f2d69 !important;}
+
+/* ---------- 8. Телефоны ---------- */
+@media (max-width: 620px) {
     .stMainBlockContainer {padding: 1.5rem .85rem;}
     .summary .stats {grid-template-columns: 1fr 1fr;}
-    .summary .stats div:first-child {grid-column:1/-1;}
-    .summary .stats div+div {border: none; padding:0;}
-    .summary b {font-size:26px;}
-}
-[data-testid="stElementToolbar"] {
-    display: none !important;
+    .summary .stats div:first-child {grid-column: 1 / -1;}
+    .summary .stats div + div {border: none; padding: 0;}
+    .summary b {font-size: 26px;}
 }

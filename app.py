@@ -185,7 +185,7 @@ def edit_rules(draft: RulesDraft) -> None:
         hide_index=True,
         num_rows="dynamic",
         width="stretch",
-        height=min(600, 35 * (len(table_rows(draft)) + 3)),
+        height=35 * (len(table_rows(draft)) + 2) + 3,
         key=f"rules_{state.rev}",
         column_config={
            "name": config.TextColumn("Работа", width="medium"),
