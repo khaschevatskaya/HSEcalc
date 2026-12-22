@@ -112,7 +112,7 @@ def source() -> None:
             "Правила оценивания из программы дисциплины",
             key="course_text",
             value=state.get("last_text", ""),
-            height=130,
+            height="content",
             max_chars=20000,
             placeholder="Например, экзамен даёт половину оценки…",
         )
@@ -185,7 +185,7 @@ def edit_rules(draft: RulesDraft) -> None:
         hide_index=True,
         num_rows="dynamic",
         width="stretch",
-        height=35 * (len(table_rows(draft)) + 2) + 3,
+        height="content",
         key=f"rules_{state.rev}",
         column_config={
            "name": config.TextColumn("Работа", width="medium"),
@@ -430,7 +430,7 @@ def results(rules: Rules) -> None:
         ],
         hide_index=True,
         width="stretch",
-        height=min(460, 38 + 35 * len(rows)),
+        height="content",
     )
 
 

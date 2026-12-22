@@ -98,18 +98,22 @@ div[data-testid="stTextInput"] input {font-variant-numeric: tabular-nums;}
 /* ---------- 5. Поля ввода: белый фон, синий текст ---------- */
 [data-testid="stTextInputRootElement"],
 [data-testid="stNumberInputContainer"],
-[data-testid="stTextAreaRootElement"],
-[data-testid="stSelectbox"] div:has(> div > div > input[role="combobox"]) {
+[data-testid="stTextAreaRootElement"] {
     background: #ffffff !important;
     border-color: #74829f !important;
 }
 [data-testid="stTextInputField"],
 [data-testid="stNumberInputField"],
-[data-testid="stTextAreaRootElement"] textarea,
-[data-testid="stSelectbox"] input,
-[data-testid="stSelectbox"] [role="combobox"],
-[data-testid="stSelectbox"] [class*="singleValue"],
-[data-testid="stSelectbox"] [class*="placeholder"] {
+[data-testid="stTextAreaRootElement"] textarea {
+    background: transparent !important;
+    color: #0f2d69 !important;
+    -webkit-text-fill-color: #0f2d69 !important;
+}
+[data-testid="stSelectbox"] div:has(> input) {
+    background: #ffffff !important;
+    border-color: #74829f !important;
+}
+[data-testid="stSelectbox"] input {
     background: transparent !important;
     color: #0f2d69 !important;
     -webkit-text-fill-color: #0f2d69 !important;
@@ -128,29 +132,6 @@ div[data-testid="stTextInput"] input {font-variant-numeric: tabular-nums;}
 [data-testid="stSelectboxVirtualDropdown"] [role="option"]:hover,
 [data-testid="stSelectboxVirtualDropdown"] [aria-selected="true"] {
     background: #e4ecff !important;
-}
-
-/* ---------- 6. Переключатель «Демо / Текст с ИИ / Вручную» ---------- */
-/* неактивная кнопка: прозрачная, белая рамка и текст */
-button[kind="segmented_control"]:not(:disabled) {
-    background: transparent !important;
-    border-color: rgba(255, 255, 255, .55) !important;
-    color: #ffffff !important;
-}
-button[kind="segmented_control"]:not(:disabled) * {color: #ffffff !important;}
-button[kind="segmented_control"]:not(:disabled):hover {background: rgba(255, 255, 255, .14) !important;}
-
-/* активная кнопка: белая, синий текст */
-button[kind="segmented_controlActive"]:not(:disabled),
-button[kind="segmented_controlActive"]:not(:disabled):hover,
-[data-testid="stBaseButton-segmented_controlActive"] {
-    background: #ffffff !important;
-    border-color: #ffffff !important;
-    color: #0f2d69 !important;
-}
-button[kind="segmented_controlActive"]:not(:disabled) *,
-[data-testid="stBaseButton-segmented_controlActive"] * {
-    color: #0f2d69 !important;
 }
 
 /* ---------- 7. Главная кнопка «Подтвердить правила» ---------- */
@@ -178,4 +159,47 @@ button[kind="primary"]:not(:disabled):hover *,
     .summary .stats div:first-child {grid-column: 1 / -1;}
     .summary .stats div + div {border: none; padding: 0;}
     .summary b {font-size: 26px;}
+}
+
+/* закрашенная часть дорожки */
+[data-testid="stSlider"] > div:last-child > div > div:first-child {
+    background: #FFFFFF !important;
+}
+/* бегунок */
+[data-testid="stSlider"] > div:last-child > div > div:not(:first-child):not([data-testid="stSliderTickBar"]) {
+    background: #FFFFFF !important;
+    border-color: #FFFFFF !important;
+}
+/* число над бегунком и подписи по краям */
+[data-testid="stSliderThumbValue"],
+[data-testid="stSliderThumbValue"] *,
+[data-testid="stSliderTickBar"],
+[data-testid="stSliderTickBar"] * {
+    color: #FFFFFF !important;
+}
+
+/* ---------- Переключатель «Демо / Текст с ИИ / Вручную» ---------- */
+
+/* все вкладки: прозрачный фон, белые обводка и текст */
+[data-testid="stButtonGroup"] [data-variant="segmented_control"] {
+    background: transparent !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+}
+[data-testid="stButtonGroup"] [data-variant="segmented_control"] * {
+    color: #ffffff !important;
+}
+
+/* выбранная вкладка и вкладка под курсором: белый фон, текст #0F2D69 */
+[data-testid="stButtonGroup"] [data-variant="segmented_control"][data-selected="true"],
+[data-testid="stButtonGroup"] [data-variant="segmented_control"][data-hovered="true"],
+[data-testid="stButtonGroup"] [data-variant="segmented_control"]:hover {
+    background: #ffffff !important;
+    border-color: #ffffff !important;
+    color: #0f2d69 !important;
+}
+[data-testid="stButtonGroup"] [data-variant="segmented_control"][data-selected="true"] *,
+[data-testid="stButtonGroup"] [data-variant="segmented_control"][data-hovered="true"] *,
+[data-testid="stButtonGroup"] [data-variant="segmented_control"]:hover * {
+    color: #0f2d69 !important;
 }
