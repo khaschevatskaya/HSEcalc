@@ -6,3 +6,5 @@ secondaryBackgroundColor = "#000000"
 textColor = "#FFFFFF"
 font = "HSE slab"
 baseRadius = "medium"
+[server]
+enableStaticServing = true

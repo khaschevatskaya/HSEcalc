@@ -1,3 +1,52 @@
+@font-face {
+    font-family: 'HSE Slab';
+    src: url('app/static/HSESlab-Regular.otf') format('opentype');
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'HSE Slab';
+    src: url('app/static/HSESlab-Regular.otf') format('opentype');
+    font-weight: 700;
+    font-display: swap;
+}
+
+html, body, .stApp, [class*="st-"], button, input, textarea, select {
+    font-family: 'HSE Slab', sans-serif !important;
+}
+
+:root {
+    --bg: #FFFFFF;
+    --card: #F3F6FC;
+    --text: #0F1E3D;
+    --text-2: #526480;
+    --accent: #2357D8;
+    --accent-text: #2357D8;
+    --accent-hover: #1A45B0;
+    --field-border: #74829F;
+    --card-border: #C9D2E3;
+    --summary-bg: #153575;
+    --error: #B3261E;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0A1530;
+        --card: #111F45;
+        --text: #EEF3FF;
+        --text-2: #B8C5D9;
+        --accent-text: #70A0FF;
+        --accent-hover: #2F66F0;
+        --field-border: #5E72A3;
+        --card-border: #2A3C6B;
+        --summary-bg: #0F2D69;
+        --error: #FF9A93;
+    }
+}
+.brand .symbol {background: var(--accent);}
+.brand b span {color: var(--accent-text);}
+.brand small {color: var(--text-2);}
+.summary {background: var(--summary-bg); border: 1px solid var(--card-border);}
+
 .stMainBlockContainer {max-width: 965px; padding: 2rem 1.4rem 4rem;}
 [data-testid="stHeader"] {background: transparent; height: 1.6rem;}
 [data-testid="stVerticalBlockBorderWrapper"], [data-testid="stLayoutWrapper"]:has(> div > [data-testid="stVerticalBlock"][style*="border:"]) {border-radius: 16px;}
