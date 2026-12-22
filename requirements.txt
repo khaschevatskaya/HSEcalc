@@ -1,0 +1,6 @@
+pydantic>=2.10,<3
+python-dotenv>=1.0,<2
+pytest>=8,<10
+streamlit>=1.51,<2
+anthropic>=0.84,<3
+socksio>=1,<2

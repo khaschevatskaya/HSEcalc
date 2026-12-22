@@ -1,0 +1,32 @@
+.stMainBlockContainer {max-width: 965px; padding: 2rem 1.4rem 4rem;}
+[data-testid="stHeader"] {background: transparent; height: 1.6rem;}
+[data-testid="stVerticalBlockBorderWrapper"], [data-testid="stLayoutWrapper"]:has(> div > [data-testid="stVerticalBlock"][style*="border:"]) {border-radius: 16px;}
+[data-testid="stVerticalBlock"][style*="border:"] { background: white; }
+div[data-testid="stTextInput"] input {font-variant-numeric: tabular-nums;}
+[data-testid="stHeading"] h3 {font-size: 1.2rem; padding: .12rem 0;}
+[data-testid="stButton"] button, [data-testid="stFormSubmitButton"] button {font-weight: 600;}
+.brand {display:flex; align-items:center; gap:14px; padding: .3rem 0 .7rem;}
+.brand .symbol {display:flex; align-items:end; justify-content:center; gap:4px;
+    background:#2357d8; width:50px; height:50px; border-radius:14px; padding-bottom:12px;}
+.symbol i {display:block; width:6px; background:white; border-radius:2px;}
+.symbol i:nth-child(1){height:11px; opacity:.65}
+.symbol i:nth-child(2){height:19px; opacity:.85}
+.symbol i:nth-child(3){height:27px}
+.brand b {display:block; font-size:29px; letter-spacing:-1px; line-height:1.15;}
+.brand b span {color:#2357d8;}
+.brand small {display:block; font-size:14px; color:#526480; margin-top:4px;}
+.summary {background:#153575; color:white; border-radius:16px; padding:20px 24px;}
+.summary .stats {display:grid; grid-template-columns:1.5fr 1fr 1.2fr; gap:16px;}
+.summary .stats div+div {border-left:1px solid #ffffff3b; padding-left:22px;}
+.summary small {display:block; color:#d5e3ff; font-size:14px; line-height:1.35;}
+.summary b {font-weight:650; font-size:34px; line-height:1.4; letter-spacing:-.8px; overflow-wrap:anywhere;}
+.summary .note {margin-top:12px; padding-top:12px; border-top:1px solid #ffffff3b; line-height:1.45;}
+.summary .note strong {color:#93f3d9;}
+.summary .note strong.no {color:#ffda8b;}
+@media (max-width:620px) {
+    .stMainBlockContainer {padding: 1.5rem .85rem;}
+    .summary .stats {grid-template-columns: 1fr 1fr;}
+    .summary .stats div:first-child {grid-column:1/-1;}
+    .summary .stats div+div {border: none; padding:0;}
+    .summary b {font-size:26px;}
+}
