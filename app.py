@@ -456,10 +456,16 @@ def main() -> None:
             show_error(exc)
         except ValueError as exc:
             st.warning(str(exc))
-    st.caption(
-        "В демо используются готовые правила. Все оценки рассчитывает Python."
+    left, right = st.columns([3, 2])
+    left.caption(
+        "В Демо используются готовые правила.  \nВсе оценки рассчитывает Python-калькулятор."
         if state.mode == "Демо"
-        else "Python рассчитывает оценки только после подтверждения правил."
+        else "Python-калькулятор рассчитывает оценки только после подтверждения правил."
+    )
+    right.caption(
+        "<div style='text-align:right'>Студенческий проект.<br>"
+        "Не является официальным ресурсом НИУ ВШЭ.</div>",
+        unsafe_allow_html=True,
     )
 
 
